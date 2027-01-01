@@ -1,0 +1,210 @@
+/* Deli look: checkered tile wall, steel counter, butcher-paper menu board */
+:root {
+  --tile-red: #b3362b;
+  --tile-white: #f3efe6;
+  --steel: #9aa3a8;
+  --paper: #e9dcc3;
+  --ink: #2b2118;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  color: var(--ink);
+  background: repeating-conic-gradient(var(--tile-red) 0% 25%, var(--tile-white) 0% 50%) 0 0 / 60px 60px;
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+header {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  padding: 12px 24px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  font-size: 2.4rem;
+}
+
+header p {
+  margin: 4px 0 0;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Menu board */
+.menu {
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.menu h2 {
+  margin: 0 0 12px;
+  font-family: 'Courier New', monospace;
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px 10px;
+  color: var(--ink);
+}
+
+button:hover:not(:disabled) {
+  background: #fff3d6;
+}
+
+button:focus-visible {
+  outline: 3px solid #1f6feb;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ingredient-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  text-align: center;
+}
+
+/* Small picture in a menu button (fixed box so all buttons line up) */
+.thumb {
+  width: 72px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* Shown instead of the picture if a file is missing */
+.dot {
+  width: 28px;
+  height: 28px;
+  margin: 6px 0;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  display: block;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.controls .primary {
+  background: var(--tile-red);
+  color: #fff;
+  flex-basis: 100%;
+}
+
+.controls .primary:hover:not(:disabled) {
+  background: #8f2a21;
+}
+
+.count {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+}
+
+/* Counter where the burger sits */
+.counter {
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 80%, var(--steel) 80%);
+  border: 4px solid var(--ink);
+  border-radius: 10px;
+  padding-bottom: 24px;
+}
+
+/* column-reverse: the first layer in the code (bottom bun) sits at the bottom */
+.stage {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding-top: 16px;
+}
+
+.layer {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+/* Flat colour bar, used only if a picture file is missing */
+.layer.fallback {
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+}
+
+.plate {
+  width: 340px;
+  max-width: 90%;
+  height: 14px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  margin-top: -4px;
+}
+
+/* Small screens: stack the menu above the burger */
+@media (max-width: 720px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app.has-bg header,
+.app.has-bg .menu,
+.app.has-bg .counter {
+  background-size: cover;
+  background-position: center;
+}
+
+.app.has-bg header,
+.app.has-bg .menu {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)), var(--bg-image);
+}
+
+.app.has-bg .counter {
+  background-image: var(--bg-image);
+}
